@@ -6,9 +6,23 @@ entity TOP is
     Port (
         clk     : in  STD_LOGIC;
         reset   : in  STD_LOGIC;
-        halt    : out STD_LOGIC
+        halt    : out STD_LOGIC;
+
+        -- DEBUG exports
+        dbg_pc      : out STD_LOGIC_VECTOR(15 downto 0);
+        dbg_ir      : out STD_LOGIC_VECTOR(15 downto 0);
+        dbg_flags   : out STD_LOGIC_VECTOR(3 downto 0); -- {Z,N,C,V}
+        dbg_state   : out STD_LOGIC;                    -- 0=FETCH, 1=EXECUTE
+
+        -- DEBUG selects (from wrapper switches)
+        dbg_reg_sel : in  STD_LOGIC_VECTOR(2 downto 0);
+        dbg_reg_val : out STD_LOGIC_VECTOR(15 downto 0);
+
+        dbg_mem_sel : in  STD_LOGIC_VECTOR(15 downto 0);
+        dbg_mem_val : out STD_LOGIC_VECTOR(15 downto 0)
     );
 end TOP;
+
 
 architecture arh of TOP is
 
@@ -30,8 +44,11 @@ architecture arh of TOP is
         Port ( clk, reg_write : in STD_LOGIC;
                write_addr, rs_addr, rt_addr : in STD_LOGIC_VECTOR(2 downto 0);
                write_data : in STD_LOGIC_VECTOR(15 downto 0);
-               rs_data, rt_data : out STD_LOGIC_VECTOR(15 downto 0) );
+               rs_data, rt_data : out STD_LOGIC_VECTOR(15 downto 0);
+               dbg_addr : in STD_LOGIC_VECTOR(2 downto 0);
+               dbg_data : out STD_LOGIC_VECTOR(15 downto 0) );
     end component;
+
 
     component Decoder is
         Port ( instr : in STD_LOGIC_VECTOR(15 downto 0);
@@ -46,8 +63,11 @@ architecture arh of TOP is
         Port ( clk : in STD_LOGIC;
                addr, data_in : in STD_LOGIC_VECTOR(15 downto 0);
                data_out : out STD_LOGIC_VECTOR(15 downto 0);
-               we : in STD_LOGIC );
+               we : in STD_LOGIC;
+               dbg_addr : in STD_LOGIC_VECTOR(15 downto 0);
+               dbg_data : out STD_LOGIC_VECTOR(15 downto 0) );
     end component;
+
 
     -- SIGNALS --
     type state_type is (FETCH, EXECUTE);
@@ -93,6 +113,9 @@ architecture arh of TOP is
 
     signal branch_target : STD_LOGIC_VECTOR(15 downto 0);
     signal take_branch   : STD_LOGIC;
+    
+    signal rf_dbg_data  : STD_LOGIC_VECTOR(15 downto 0);
+    signal ram_dbg_data : STD_LOGIC_VECTOR(15 downto 0);
 
 begin
 
@@ -137,13 +160,17 @@ begin
     mem_write_safe <= mem_write_dec when state = EXECUTE else '0';
 
     U_RAM : RAM
-        port map (
-            clk      => clk,
-            addr     => mem_addr,
-            data_in  => mem_data_in,
-            data_out => mem_data_out,
-            we       => mem_write_safe
-        );
+    port map (
+        clk      => clk,
+        addr     => mem_addr,
+        data_in  => mem_data_in,
+        data_out => mem_data_out,
+        we       => mem_write_safe,
+
+        dbg_addr => dbg_mem_sel,
+        dbg_data => ram_dbg_data
+    );
+
 
     ----------------------------------------------------------------
     -- Decoder Logic
@@ -238,16 +265,20 @@ begin
     reg_write_safe <= reg_write_dec when state = EXECUTE else '0';
 
     U_RF : RegisterFile
-        port map (
-            clk        => clk,
-            reg_write  => reg_write_safe,
-            write_addr => write_addr,
-            write_data => write_data,
-            rs_addr    => rf_rs_addr,
-            rt_addr    => rt_addr,
-            rs_data    => rs_data,
-            rt_data    => rt_data
-        );
+    port map (
+        clk        => clk,
+        reg_write  => reg_write_safe,
+        write_addr => write_addr,
+        write_data => write_data,
+        rs_addr    => rf_rs_addr,
+        rt_addr    => rt_addr,
+        rs_data    => rs_data,
+        rt_data    => rt_data,
+
+        dbg_addr   => dbg_reg_sel,
+        dbg_data   => rf_dbg_data
+    );
+
 
     imm_sext <= (15 downto 8 => imm8(7)) & imm8;
     imm_zext <= (15 downto 8 => '0') & imm8;
@@ -300,5 +331,12 @@ begin
     end process;
 
     halt <= halt_dec;
+    dbg_pc    <= pc_current;
+    dbg_ir    <= instr_reg;
+    dbg_flags <= flag_Z & flag_N & flag_C & flag_V;
+    dbg_state <= '1' when state = EXECUTE else '0';
+    
+    dbg_reg_val <= rf_dbg_data;
+    dbg_mem_val <= ram_dbg_data;
 
 end architecture;

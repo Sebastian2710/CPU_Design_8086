@@ -16,20 +16,17 @@ architecture Behavioral of PC is
     signal pc_reg : STD_LOGIC_VECTOR(15 downto 0) := (others => '0');
 begin
 
-    process(clk)
+    process(clk, reset)
     begin
-        if rising_edge(clk) then
-            if reset = '1' then
-                pc_reg <= (others => '0');
-
-            elsif pc_load = '1' then
-                -- Top file computes the next PC
+        if reset = '1' then
+            pc_reg <= (others => '0');
+        elsif rising_edge(clk) then
+            if pc_load = '1' then
                 pc_reg <= pc_in;
-
-            -- else: hold value (no auto-increment)
             end if;
         end if;
     end process;
+    
 
     pc_out <= pc_reg;
 

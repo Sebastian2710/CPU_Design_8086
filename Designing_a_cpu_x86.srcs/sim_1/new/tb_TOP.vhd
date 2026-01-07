@@ -11,7 +11,17 @@ architecture sim of tb_TOP is
     signal clk   : std_logic := '0';
     signal reset : std_logic := '0';
     signal halt_tb : std_logic;
+    -- Dummy debug signals (required by new TOP entity)
+    signal dbg_pc      : std_logic_vector(15 downto 0);
+    signal dbg_ir      : std_logic_vector(15 downto 0);
+    signal dbg_flags   : std_logic_vector(3 downto 0);
+    signal dbg_state   : std_logic;
 
+    signal dbg_reg_sel : std_logic_vector(2 downto 0) := (others => '0');
+    signal dbg_reg_val : std_logic_vector(15 downto 0);
+
+    signal dbg_mem_sel : std_logic_vector(15 downto 0) := (others => '0');
+    signal dbg_mem_val : std_logic_vector(15 downto 0);
     -- Clock period
     constant CLK_PERIOD : time := 10 ns;
 
@@ -23,7 +33,18 @@ begin
         port map (
             clk   => clk,
             reset => reset,
-            halt  => halt_tb
+            halt  => halt_tb,
+            
+            dbg_pc      => dbg_pc,
+            dbg_ir      => dbg_ir,
+            dbg_flags   => dbg_flags,
+            dbg_state   => dbg_state,
+
+            dbg_reg_sel => dbg_reg_sel,
+            dbg_reg_val => dbg_reg_val,
+
+            dbg_mem_sel => dbg_mem_sel,
+            dbg_mem_val => dbg_mem_val
         );
 
     ----------------------------------------------------------------
