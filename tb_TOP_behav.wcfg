@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_TOP_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="tb_TOP" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="175.350 ns"></ZoomStartTime>
+      <ZoomEndTime time="211.358 ns"></ZoomEndTime>
+      <Cursor1Time time="206.813 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="223"></NameColumnWidth>
+      <ValueColumnWidth column_width="209"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="14" />
+   <wvobject fp_name="/tb_TOP/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/reset" type="logic">
+      <obj_property name="ElementShortName">reset</obj_property>
+      <obj_property name="ObjectShortName">reset</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/halt_tb" type="logic">
+      <obj_property name="ElementShortName">halt_tb</obj_property>
+      <obj_property name="ObjectShortName">halt_tb</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/CLK_PERIOD" type="other">
+      <obj_property name="ElementShortName">CLK_PERIOD</obj_property>
+      <obj_property name="ObjectShortName">CLK_PERIOD</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/DUT/U_RF/regs" type="array">
+      <obj_property name="ElementShortName">regs[0:7][15:0]</obj_property>
+      <obj_property name="ObjectShortName">regs[0:7][15:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/DUT/pc_current" type="array">
+      <obj_property name="ElementShortName">pc_current[15:0]</obj_property>
+      <obj_property name="ObjectShortName">pc_current[15:0]</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/DUT/opcode" type="array">
+      <obj_property name="ElementShortName">opcode[4:0]</obj_property>
+      <obj_property name="ObjectShortName">opcode[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/DUT/U_RAM/mem[81]" type="array">
+      <obj_property name="ElementShortName">[81][15:0]</obj_property>
+      <obj_property name="ObjectShortName">[81][15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/DUT/U_RAM/mem[82]" type="array">
+      <obj_property name="ElementShortName">[82][15:0]</obj_property>
+      <obj_property name="ObjectShortName">[82][15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/DUT/U_RAM/mem[83]" type="array">
+      <obj_property name="ElementShortName">[83][15:0]</obj_property>
+      <obj_property name="ObjectShortName">[83][15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/DUT/flag_Z" type="logic">
+      <obj_property name="ElementShortName">flag_Z</obj_property>
+      <obj_property name="ObjectShortName">flag_Z</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/DUT/flag_N" type="logic">
+      <obj_property name="ElementShortName">flag_N</obj_property>
+      <obj_property name="ObjectShortName">flag_N</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/DUT/flag_C" type="logic">
+      <obj_property name="ElementShortName">flag_C</obj_property>
+      <obj_property name="ObjectShortName">flag_C</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/DUT/flag_V" type="logic">
+      <obj_property name="ElementShortName">flag_V</obj_property>
+      <obj_property name="ObjectShortName">flag_V</obj_property>
+   </wvobject>
+</wave_config>

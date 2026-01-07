@@ -1,0 +1,12 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../Designing_a_cpu_x86.srcs/sources_1/new/ALU.vhd" \
+"../../../../Designing_a_cpu_x86.srcs/sources_1/new/Decoder.vhd" \
+"../../../../Designing_a_cpu_x86.srcs/sources_1/new/RAM.vhd" \
+"../../../../Designing_a_cpu_x86.srcs/sources_1/new/RegisterFile.vhd" \
+"../../../../Designing_a_cpu_x86.srcs/sources_1/new/TOP.vhd" \
+"../../../../Designing_a_cpu_x86.srcs/sources_1/new/pc.vhd" \
+"../../../../Designing_a_cpu_x86.srcs/sim_1/new/tb_TOP.vhd" \
+
+# Do not sort compile order
+nosort
